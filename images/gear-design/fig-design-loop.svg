@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 330" width="980" height="330" role="img">
+  <title>齿轮设计的决策顺序与迭代闭环</title>
+  <desc>从设计输入出发，依次定齿数、模数、变位，再由接触强度闭式反求齿宽，校核不通过时回退修改前面参数</desc>
+  <style>.cn{font-family:'Microsoft YaHei','Source Han Sans SC','PingFang SC',sans-serif}</style>
+  <rect x="0" y="0" width="980" height="330" fill="#FFFFFF"/>
+
+  <!-- 第一行：1 设计输入 → 2 齿数 → 3 模数 → 4 变位 -->
+  <rect x="34" y="42" width="166" height="60" rx="9" fill="#F1F2F4" stroke="#2B2B29" stroke-width="1.3"/>
+  <rect x="236" y="42" width="166" height="60" rx="9" fill="#E4EDF7" stroke="#185FA5" stroke-width="1.3"/>
+  <rect x="438" y="42" width="166" height="60" rx="9" fill="#E4EDF7" stroke="#185FA5" stroke-width="1.3"/>
+  <rect x="640" y="42" width="166" height="60" rx="9" fill="#E4EDF7" stroke="#185FA5" stroke-width="1.3"/>
+
+  <!-- 第二行右侧：5 反求齿宽 b -->
+  <rect x="640" y="138" width="166" height="60" rx="9" fill="#F8EFDD" stroke="#A97A28" stroke-width="1.4"/>
+
+  <!-- 第三行（右向左）：6 强度与几何校核 → 精度与侧隙 → 结构工艺 → 图纸交付 -->
+  <rect x="640" y="234" width="166" height="60" rx="9" fill="#E6F1E9" stroke="#2E7D4F" stroke-width="1.3"/>
+  <rect x="438" y="234" width="166" height="60" rx="9" fill="#E6F1E9" stroke="#2E7D4F" stroke-width="1.3"/>
+  <rect x="236" y="234" width="166" height="60" rx="9" fill="#E6F1E9" stroke="#2E7D4F" stroke-width="1.3"/>
+  <rect x="34" y="234" width="166" height="60" rx="9" fill="#E6F1E9" stroke="#2E7D4F" stroke-width="1.3"/>
+
+  <!-- 正向连线与箭头 -->
+  <g stroke="#2B2B29" stroke-width="1.5" stroke-linecap="round">
+    <line x1="200" y1="72" x2="230" y2="72"/>
+    <line x1="402" y1="72" x2="432" y2="72"/>
+    <line x1="604" y1="72" x2="634" y2="72"/>
+    <line x1="723" y1="102" x2="723" y2="132"/>
+    <line x1="723" y1="198" x2="723" y2="228"/>
+    <line x1="640" y1="264" x2="610" y2="264"/>
+    <line x1="438" y1="264" x2="408" y2="264"/>
+    <line x1="236" y1="264" x2="206" y2="264"/>
+  </g>
+  <g fill="#2B2B29">
+    <polygon points="236,72 228,68 228,76"/>
+    <polygon points="438,72 430,68 430,76"/>
+    <polygon points="640,72 632,68 632,76"/>
+    <polygon points="723,138 719,130 727,130"/>
+    <polygon points="723,234 719,226 727,226"/>
+    <polygon points="604,264 612,260 612,268"/>
+    <polygon points="402,264 410,260 410,268"/>
+    <polygon points="200,264 208,260 208,268"/>
+  </g>
+
+  <!-- 校核不通过回退红线 -->
+  <path d="M 806 264 L 936 264 L 936 72 L 812 72" fill="none" stroke="#B23A32" stroke-width="1.6"/>
+  <polygon points="806,72 814,68 814,76" fill="#B23A32"/>
+  <rect x="854" y="142" width="104" height="46" rx="6" fill="#FEF2F2" stroke="#B23A32" stroke-width="1"/>
+  <text class="cn" x="906" y="162" text-anchor="middle" font-size="13" font-weight="600" fill="#B23A32">不通过</text>
+  <text class="cn" x="906" y="180" text-anchor="middle" font-size="11.5" fill="#7F1D1D">回退改参数</text>
+
+  <!-- 步骤序号 -->
+  <g class="cn" font-size="12" fill="#6B7280">
+    <text x="44" y="34">1</text>
+    <text x="246" y="34">2</text>
+    <text x="448" y="34">3</text>
+    <text x="650" y="34">4</text>
+    <text x="650" y="130">5</text>
+    <text x="650" y="226">6</text>
+  </g>
+
+  <!-- 节点文字（精简两行） -->
+  <text class="cn" x="117" y="68" text-anchor="middle" font-size="15" font-weight="600" fill="#2B2B29">设计输入</text>
+  <text class="cn" x="117" y="88" text-anchor="middle" font-size="11.5" fill="#6B7280">P、n、i、包络</text>
+
+  <text class="cn" x="319" y="68" text-anchor="middle" font-size="15" font-weight="600" fill="#185FA5">齿数 z₁、z₂</text>
+  <text class="cn" x="319" y="88" text-anchor="middle" font-size="11.5" fill="#6B7280">速比 + 防根切</text>
+
+  <text class="cn" x="521" y="68" text-anchor="middle" font-size="15" font-weight="600" fill="#185FA5">模数 m</text>
+  <text class="cn" x="521" y="88" text-anchor="middle" font-size="11.5" fill="#6B7280">弯曲强度 vs 外廓</text>
+
+  <text class="cn" x="723" y="68" text-anchor="middle" font-size="15" font-weight="600" fill="#185FA5">变位 x</text>
+  <text class="cn" x="723" y="88" text-anchor="middle" font-size="11.5" fill="#6B7280">防根切 / 调齿厚</text>
+
+  <text class="cn" x="723" y="164" text-anchor="middle" font-size="15" font-weight="600" fill="#A97A28">反求齿宽 b</text>
+  <text class="cn" x="723" y="184" text-anchor="middle" font-size="11.5" fill="#6B7280">接触强度闭式解</text>
+
+  <text class="cn" x="723" y="260" text-anchor="middle" font-size="15" font-weight="600" fill="#2E7D4F">强度与几何校核</text>
+  <text class="cn" x="723" y="280" text-anchor="middle" font-size="11.5" fill="#6B7280">接触、弯曲、ε、s_a</text>
+
+  <text class="cn" x="521" y="260" text-anchor="middle" font-size="15" font-weight="600" fill="#2E7D4F">精度与侧隙</text>
+  <text class="cn" x="521" y="280" text-anchor="middle" font-size="11.5" fill="#6B7280">精度等级、齿厚偏差</text>
+
+  <text class="cn" x="319" y="260" text-anchor="middle" font-size="15" font-weight="600" fill="#2E7D4F">结构与工艺</text>
+  <text class="cn" x="319" y="280" text-anchor="middle" font-size="11.5" fill="#6B7280">轮坯、热处理、加工</text>
+
+  <text class="cn" x="117" y="260" text-anchor="middle" font-size="15" font-weight="600" fill="#2E7D4F">图纸交付</text>
+  <text class="cn" x="117" y="280" text-anchor="middle" font-size="11.5" fill="#6B7280">参数表、公法线</text>
+
+  <!-- 中间留白处只放三组超短循环标签（无大段文字） -->
+  <rect x="34" y="142" width="570" height="52" rx="8" fill="#FAFAF8" stroke="#E3E1DC" stroke-width="1"/>
+  <text class="cn" x="52" y="173" font-size="12.5" font-weight="600" fill="#A97A28">三组耦合：</text>
+  <text class="cn" x="128" y="173" font-size="12.5" fill="#2B2B29">b ↔ 偏载 K_Hβ</text>
+  <text class="cn" x="242" y="173" font-size="12.5" fill="#9CA3AF">|</text>
+  <text class="cn" x="262" y="173" font-size="12.5" fill="#2B2B29">d ↔ 动载 K_V</text>
+  <text class="cn" x="366" y="173" font-size="12.5" fill="#9CA3AF">|</text>
+  <text class="cn" x="386" y="173" font-size="12.5" fill="#2B2B29">z ↔ 重合度 ε / 齿根厚</text>
+</svg>

@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540" role="img">
+  <title>航空飞行力学标准机体系、重力投影与纵向三阶因果环</title>
+  <desc>左侧展示航空通用机体坐标系、纵向受力与重力投影分量；右侧展示十二自由度刚体向纵向三阶方程的解耦路径，以及倾角、平动速度与抬头力矩构成的经典动态发散闭环</desc>
+  <style>
+    .cn { font-family: 'Microsoft YaHei', 'PingFang SC', 'Source Han Sans SC', sans-serif; }
+    .mt { font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
+  </style>
+  <rect x="0" y="0" width="1000" height="540" fill="#FFFFFF"/>
+
+  <text class="cn" x="34" y="34" font-size="18" font-weight="600" fill="#2B2B29">航空飞行力学核心几何：机体系、重力投影与纵向因果闭环</text>
+
+  <!-- 左侧卡片：纵向机体系与重力投影 -->
+  <rect x="34" y="54" width="466" height="460" rx="10" fill="#FAFAF8" stroke="#E3E1DC" stroke-width="1"/>
+  <text class="cn" x="54" y="80" font-size="14.5" font-weight="600" fill="#2B2B29">A. 纵向对称面（体轴系 + 重力分解）</text>
+
+  <!-- 水平参考线 xg -->
+  <line x1="76" y1="262" x2="454" y2="262" stroke="#9AA3AD" stroke-width="1.2" stroke-dasharray="6,4"/>
+  <text class="cn" x="414" y="254" font-size="11.5" fill="#6B7280">水平线 x_g</text>
+
+  <!-- 竖直参考线 zg -->
+  <line x1="254" y1="106" x2="254" y2="438" stroke="#9AA3AD" stroke-width="1.2" stroke-dasharray="6,4"/>
+  <text class="cn" x="262" y="434" font-size="11.5" fill="#6B7280">铅垂线 z_g</text>
+
+  <!-- 倾斜机体机身示意（抬头 θ = 24°） -->
+  <g transform="translate(254,262) rotate(-24)">
+    <!-- 抽象飞行器机身轮廓（通用刚体，非特定机型） -->
+    <rect x="-82" y="-12" width="164" height="24" rx="12" fill="#E4EDF7" stroke="#185FA5" stroke-width="1.6"/>
+    <!-- 机头指示三角形 -->
+    <polygon points="82,-10 102,0 82,10" fill="#185FA5"/>
+    <!-- +xb 轴 -->
+    <line x1="0" y1="0" x2="170" y2="0" stroke="#185FA5" stroke-width="2.2"/>
+    <polygon points="176,0 166,-4.5 166,4.5" fill="#185FA5"/>
+    <!-- +zb 轴 -->
+    <line x1="0" y1="0" x2="0" y2="146" stroke="#3B8588" stroke-width="2.2"/>
+    <polygon points="0,152 -4.5,142 4.5,142" fill="#3B8588"/>
+    <!-- 气动中心 AC（位于 CoM 上方或偏移处，此处画正上方示意 h） -->
+    <line x1="0" y1="-12" x2="0" y2="-66" stroke="#2E7D4F" stroke-width="1.5" stroke-dasharray="3,3"/>
+    <circle cx="0" cy="-66" r="5" fill="#2E7D4F"/>
+    <!-- 总升力/垂向气动力示意 -->
+    <line x1="0" y1="-66" x2="0" y2="-112" stroke="#2E7D4F" stroke-width="2"/>
+    <polygon points="0,-118 -4,-108 4,-108" fill="#2E7D4F"/>
+    <!-- 质心 CoM -->
+    <circle cx="0" cy="0" r="6" fill="#2B2B29"/>
+  </g>
+
+  <!-- 标注文字（放在未旋转坐标系确保清晰水平） -->
+  <text class="cn" x="404" y="186" font-size="13" font-weight="600" fill="#185FA5">+x_b（前）</text>
+  <text class="cn" x="404" y="204" font-size="11.5" fill="#4B5563">速度 u / 力 X</text>
+
+  <text class="cn" x="322" y="408" font-size="13" font-weight="600" fill="#2A6568">+z_b（下）</text>
+  <text class="cn" x="322" y="426" font-size="11.5" fill="#4B5563">速度 w / 力 Z</text>
+
+  <text class="cn" x="128" y="138" font-size="12" font-weight="600" fill="#2E7D4F">气动中心 AC</text>
+  <text class="cn" x="128" y="155" font-size="11" fill="#4B5563">与 CoM 的相对位置</text>
+  <text class="cn" x="128" y="170" font-size="11" fill="#4B5563">决定静稳定导数 M_u</text>
+
+  <!-- 抬头角 θ 弧线 -->
+  <path d="M 332 262 A 78 78 0 0 0 325 230" fill="none" stroke="#A97A28" stroke-width="2"/>
+  <text class="cn" x="338" y="246" font-size="13" font-weight="600" fill="#A97A28">θ &gt; 0（抬头）</text>
+
+  <!-- 重力向量 mg 及其沿 -xb 和 +zb 分解 -->
+  <line x1="254" y1="262" x2="254" y2="392" stroke="#B23A32" stroke-width="2.4"/>
+  <polygon points="254,398 249.5,388 258.5,388" fill="#B23A32"/>
+  <text class="cn" x="218" y="388" font-size="13" font-weight="600" fill="#B23A32">mg</text>
+
+  <!-- 重力沿 -xb 分量（指向左下方沿体轴负方向） -->
+  <line x1="254" y1="262" x2="206" y2="283" stroke="#B23A32" stroke-width="2" stroke-dasharray="4,2"/>
+  <polygon points="201,285 210,277 212,285" fill="#B23A32"/>
+  <line x1="206" y1="283" x2="254" y2="392" stroke="#B23A32" stroke-width="1" stroke-dasharray="3,3" opacity="0.65"/>
+
+  <rect x="52" y="286" width="148" height="44" rx="6" fill="#FBEAE8" stroke="#B23A32" stroke-width="1.1"/>
+  <text class="cn" x="62" y="305" font-size="12" font-weight="600" fill="#B23A32">G_x = −mg sin θ</text>
+  <text class="cn" x="62" y="322" font-size="11" fill="#7F1D1D">线性化即 −gθ 来源</text>
+
+  <!-- 底部说明：右手定则与动系哥氏项 -->
+  <rect x="52" y="452" width="430" height="48" rx="7" fill="#FFFFFF" stroke="#D5D8DC" stroke-width="1"/>
+  <text class="cn" x="66" y="472" font-size="12" fill="#2B2B29">• +y_b 轴垂直纵向面（右手定则），绕其正转为抬头角速度 q = θ̇</text>
+  <text class="cn" x="66" y="491" font-size="12" fill="#2B2B29">• 动系求导引入哥氏项：a_x = u̇ + qw，a_z = ẇ − qu（小扰动略去）</text>
+
+  <!-- 右侧上卡：12 自由度降维解耦路径 -->
+  <rect x="520" y="54" width="446" height="202" rx="10" fill="#FAFAF8" stroke="#E3E1DC" stroke-width="1"/>
+  <text class="cn" x="540" y="80" font-size="14.5" font-weight="600" fill="#2B2B29">B. 从 12 维刚体到纵向低阶模型的解耦层次</text>
+
+  <rect x="540" y="96" width="406" height="36" rx="7" fill="#F1F2F4" stroke="#6B7280" stroke-width="1.1"/>
+  <text class="cn" x="556" y="119" font-size="12.5" fill="#2B2B29">完整 6-DOF（12 状态）：位置 x,y,z + 姿态 φ,θ,ψ + 速度 u,v,w + 角速 p,q,r</text>
+
+  <line x1="743" y1="132" x2="743" y2="148" stroke="#2B2B29" stroke-width="1.3"/>
+  <polygon points="743,152 739,144 747,144" fill="#2B2B29"/>
+  <text class="cn" x="754" y="146" font-size="11" fill="#6B7280">去位置 + 左右对称解耦</text>
+
+  <rect x="540" y="154" width="194" height="40" rx="7" fill="#E4EDF7" stroke="#185FA5" stroke-width="1.2"/>
+  <text class="cn" x="554" y="171" font-size="12" font-weight="600" fill="#185FA5">纵向通道（4 状态）</text>
+  <text class="cn" x="554" y="187" font-size="11.5" fill="#2B2B29">u, w, q, θ ← δ_e, δ_T</text>
+
+  <rect x="752" y="154" width="194" height="40" rx="7" fill="#E6F3F3" stroke="#3B8588" stroke-width="1.2"/>
+  <text class="cn" x="766" y="171" font-size="12" font-weight="600" fill="#2A6568">横航向通道（5 状态）</text>
+  <text class="cn" x="766" y="187" font-size="11.5" fill="#2B2B29">v, p, r, φ, ψ ← δ_a, δ_r</text>
+
+  <line x1="637" y1="194" x2="637" y2="210" stroke="#185FA5" stroke-width="1.3"/>
+  <polygon points="637,214 633,206 641,206" fill="#185FA5"/>
+  <text class="cn" x="648" y="208" font-size="11" fill="#185FA5">悬停对称：升降 w 与俯仰解耦</text>
+
+  <rect x="540" y="214" width="406" height="30" rx="6" fill="#E6F1E9" stroke="#2E7D4F" stroke-width="1.2"/>
+  <text class="cn" x="556" y="234" font-size="12.5" font-weight="600" fill="#2E7D4F">最小完备悬停纵向模型：俯仰–前飞 [u, q, θ]ᵀ ＋ 独立升降 [w]</text>
+
+  <!-- 右侧下卡：静稳定却动发散的三步因果环 -->
+  <rect x="520" y="274" width="446" height="240" rx="10" fill="#FAFAF8" stroke="#E3E1DC" stroke-width="1"/>
+  <text class="cn" x="540" y="300" font-size="14.5" font-weight="600" fill="#2B2B29">C. 经典航空洞见：为什么“静稳定”会诱发“动态发散”？</text>
+
+  <!-- 三个状态节点构成闭环 -->
+  <rect x="544" y="322" width="116" height="46" rx="8" fill="#F8EFDD" stroke="#A97A28" stroke-width="1.3"/>
+  <text class="cn" x="562" y="343" font-size="12.5" font-weight="600" fill="#A97A28">姿态倾角 θ</text>
+  <text class="cn" x="560" y="360" font-size="11" fill="#5A461C">前倾 θ &lt; 0</text>
+
+  <line x1="660" y1="345" x2="726" y2="345" stroke="#2B2B29" stroke-width="1.5"/>
+  <polygon points="730,345 722,341 722,349" fill="#2B2B29"/>
+  <text class="cn" x="668" y="338" font-size="11" fill="#B23A32">−gθ &gt; 0</text>
+
+  <rect x="732" y="322" width="124" height="46" rx="8" fill="#E4EDF7" stroke="#185FA5" stroke-width="1.3"/>
+  <text class="cn" x="752" y="343" font-size="12.5" font-weight="600" fill="#185FA5">前向速度 u</text>
+  <text class="cn" x="750" y="360" font-size="11" fill="#4B5563">向前加速 u &gt; 0</text>
+
+  <!-- 向右下方连到 q -->
+  <path d="M 794 368 L 794 410 L 728 410" fill="none" stroke="#2B2B29" stroke-width="1.5"/>
+  <polygon points="724,410 732,406 732,414" fill="#2B2B29"/>
+  <text class="cn" x="802" y="396" font-size="11.5" font-weight="600" fill="#2E7D4F">M_u* · u &gt; 0</text>
+  <text class="cn" x="802" y="411" font-size="10.5" fill="#4B5563">速度静稳定抬头力矩</text>
+
+  <rect x="596" y="388" width="126" height="46" rx="8" fill="#E6F3F3" stroke="#3B8588" stroke-width="1.3"/>
+  <text class="cn" x="614" y="409" font-size="12.5" font-weight="600" fill="#2A6568">俯仰率 q = θ̇</text>
+  <text class="cn" x="612" y="426" font-size="11" fill="#4B5563">被拉回抬头 q &gt; 0</text>
+
+  <!-- q 积分回到 θ -->
+  <path d="M 596 410 L 570 410 L 570 372" fill="none" stroke="#2B2B29" stroke-width="1.5"/>
+  <polygon points="570,368 566,376 574,376" fill="#2B2B29"/>
+  <text class="cn" x="536" y="396" font-size="11" fill="#6B7280">积分</text>
+
+  <!-- 底部结论条 -->
+  <rect x="540" y="448" width="406" height="52" rx="7" fill="#FBEAE8" stroke="#B23A32" stroke-width="1.1"/>
+  <text class="cn" x="554" y="468" font-size="12" font-weight="600" fill="#B23A32">三阶积分环路滞后 → 过冲越晃越大（违背劳斯判据 a₂a₁ &gt; a₀）</text>
+  <text class="cn" x="554" y="488" font-size="11.5" fill="#7F1D1D">常数项 a₀ = g·M_u* 越大，越易在右半平面生出开环发散振荡极点，需闭环增稳。</text>
+</svg>

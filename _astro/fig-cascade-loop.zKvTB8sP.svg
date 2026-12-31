@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 315" width="1000" height="315" role="img">
+  <title>串级控制结构与闭环系统辨识激励注入点</title>
+  <desc>展示外环慢环 PI 控制器与内环快环 P 控制器构成的串级回路，标出外部参考激励注入点 r 与过程扰动 d 的进入位置</desc>
+  <style>
+    .cn { font-family: 'Microsoft YaHei', 'PingFang SC', 'Source Han Sans SC', sans-serif; }
+    .mt { font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
+  </style>
+  <rect x="0" y="0" width="1000" height="315" fill="#FFFFFF"/>
+
+  <text class="cn" x="34" y="34" font-size="17" font-weight="600" fill="#2B2B29">串级控制架构与闭环辨识激励注入点（规避 −1/C 陷阱）</text>
+
+  <rect x="34" y="50" width="932" height="246" rx="10" fill="#FAFAF8" stroke="#E3E1DC" stroke-width="1"/>
+
+  <!-- 外环、内环虚线框 -->
+  <rect x="136" y="68" width="760" height="214" rx="10" fill="none" stroke="#185FA5" stroke-width="1.2" stroke-dasharray="6,4"/>
+  <text class="cn" x="150" y="88" font-size="12" font-weight="600" fill="#185FA5">外环（慢环）：位置 / 角度控制</text>
+
+  <rect x="366" y="98" width="496" height="152" rx="9" fill="#E6F3F3" fill-opacity="0.32" stroke="#3B8588" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <text class="cn" x="380" y="118" font-size="12" font-weight="600" fill="#2A6568">内环（快环）：速度 / 角速度阻尼</text>
+
+  <!-- 激励注入标签 -->
+  <rect x="44" y="134" width="84" height="52" rx="7" fill="#E6F1E9" stroke="#2E7D4F" stroke-width="1.3"/>
+  <text class="cn" x="86" y="155" text-anchor="middle" font-size="12.5" font-weight="600" fill="#2E7D4F">外部激励 r</text>
+  <text class="cn" x="86" y="173" text-anchor="middle" font-size="11" fill="#4B5563">扫频 / 多步</text>
+
+  <line x1="128" y1="160" x2="160" y2="160" stroke="#2B2B29" stroke-width="1.5"/>
+  <polygon points="164,160 156,156 156,164" fill="#2B2B29"/>
+
+  <circle cx="178" cy="160" r="13" fill="#FFFFFF" stroke="#2B2B29" stroke-width="1.5"/>
+  <text class="cn" x="173" y="165" font-size="13" fill="#2B2B29">Σ</text>
+  <text class="cn" x="153" y="151" font-size="11" fill="#2E7D4F">+</text>
+  <text class="cn" x="184" y="184" font-size="13" fill="#B23A32">−</text>
+
+  <line x1="191" y1="160" x2="226" y2="160" stroke="#2B2B29" stroke-width="1.5"/>
+  <polygon points="230,160 222,156 222,164" fill="#2B2B29"/>
+  <rect x="232" y="134" width="110" height="52" rx="7" fill="#E4EDF7" stroke="#185FA5" stroke-width="1.3"/>
+  <text class="cn" x="287" y="156" text-anchor="middle" font-size="13" font-weight="600" fill="#185FA5">外环 PI</text>
+  <text class="cn" x="287" y="174" text-anchor="middle" font-size="11" fill="#4B5563">消静差、给参考</text>
+
+  <line x1="342" y1="160" x2="380" y2="160" stroke="#2B2B29" stroke-width="1.5"/>
+  <polygon points="384,160 376,156 376,164" fill="#2B2B29"/>
+
+  <circle cx="398" cy="160" r="13" fill="#FFFFFF" stroke="#2B2B29" stroke-width="1.5"/>
+  <text class="cn" x="393" y="165" font-size="13" fill="#2B2B29">Σ</text>
+  <text class="cn" x="373" y="151" font-size="11" fill="#2E7D4F">+</text>
+  <text class="cn" x="404" y="184" font-size="13" fill="#B23A32">−</text>
+
+  <line x1="411" y1="160" x2="444" y2="160" stroke="#2B2B29" stroke-width="1.5"/>
+  <polygon points="448,160 440,156 440,164" fill="#2B2B29"/>
+  <rect x="450" y="134" width="100" height="52" rx="7" fill="#E6F3F3" stroke="#3B8588" stroke-width="1.3"/>
+  <text class="cn" x="500" y="156" text-anchor="middle" font-size="13" font-weight="600" fill="#2A6568">内环 P</text>
+  <text class="cn" x="500" y="174" text-anchor="middle" font-size="11" fill="#4B5563">增阻尼、慎用 D</text>
+
+  <line x1="550" y1="160" x2="594" y2="160" stroke="#2B2B29" stroke-width="1.5"/>
+  <polygon points="598,160 590,156 590,164" fill="#2B2B29"/>
+  <text class="mt" x="568" y="152" font-size="14" fill="#B23A32">u</text>
+
+  <rect x="600" y="134" width="150" height="52" rx="7" fill="#F8EFDD" stroke="#A97A28" stroke-width="1.3"/>
+  <text class="cn" x="675" y="156" text-anchor="middle" font-size="13" font-weight="600" fill="#A97A28">执行器 + 被控对象</text>
+  <text class="cn" x="675" y="174" text-anchor="middle" font-size="11" fill="#5A461C">G(s)（含延迟）</text>
+
+  <line x1="750" y1="160" x2="786" y2="160" stroke="#2B2B29" stroke-width="1.5"/>
+  <polygon points="790,160 782,156 782,164" fill="#2B2B29"/>
+  <circle cx="804" cy="160" r="13" fill="#FFFFFF" stroke="#B23A32" stroke-width="1.5"/>
+  <text class="cn" x="799" y="165" font-size="13" fill="#B23A32">Σ</text>
+  <line x1="804" y1="110" x2="804" y2="143" stroke="#B23A32" stroke-width="1.5"/>
+  <polygon points="804,147 800,139 808,139" fill="#B23A32"/>
+  <text class="cn" x="814" y="124" font-size="12" font-weight="600" fill="#B23A32">扰动 d</text>
+
+  <line x1="817" y1="160" x2="940" y2="160" stroke="#2B2B29" stroke-width="1.5"/>
+  <polygon points="944,160 936,156 936,164" fill="#2B2B29"/>
+  <text class="mt" x="916" y="151" font-size="15" fill="#2B2B29">y</text>
+
+  <!-- 内环反馈线 -->
+  <circle cx="842" cy="160" r="3.5" fill="#3B8588"/>
+  <line x1="842" y1="160" x2="842" y2="226" stroke="#3B8588" stroke-width="1.4"/>
+  <line x1="842" y1="226" x2="710" y2="226" stroke="#3B8588" stroke-width="1.4"/>
+  <rect x="572" y="210" width="138" height="30" rx="6" fill="#FFFFFF" stroke="#3B8588" stroke-width="1.2"/>
+  <text class="cn" x="641" y="230" text-anchor="middle" font-size="11.5" fill="#2A6568">陷波 + 低通滤波</text>
+  <line x1="572" y1="226" x2="398" y2="226" stroke="#3B8588" stroke-width="1.4"/>
+  <line x1="398" y1="226" x2="398" y2="177" stroke="#3B8588" stroke-width="1.4"/>
+  <polygon points="398,173 394,181 402,181" fill="#3B8588"/>
+
+  <!-- 外环反馈线 -->
+  <circle cx="878" cy="160" r="3.5" fill="#185FA5"/>
+  <line x1="878" y1="160" x2="878" y2="268" stroke="#185FA5" stroke-width="1.4"/>
+  <line x1="878" y1="268" x2="178" y2="268" stroke="#185FA5" stroke-width="1.4"/>
+  <line x1="178" y1="268" x2="178" y2="177" stroke="#185FA5" stroke-width="1.4"/>
+  <polygon points="178,173 174,181 182,181" fill="#185FA5"/>
+  <text class="cn" x="528" y="264" text-anchor="middle" font-size="11.5" fill="#185FA5">姿态 / 位置观测反馈（互补滤波融合）</text>
+</svg>

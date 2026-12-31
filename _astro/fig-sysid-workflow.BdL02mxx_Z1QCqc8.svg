@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 245" width="1000" height="245" role="img">
+  <title>灰箱系统辨识工程闭环</title>
+  <desc>四步闭环流程图：灰箱骨架与能观性、闭环激励与采样、极大似然迭代反演、可信度与双域校验</desc>
+  <style>.cn{font-family:'Microsoft YaHei','PingFang SC','Source Han Sans SC',sans-serif}</style>
+  <rect x="0" y="0" width="1000" height="245" fill="#FFFFFF"/>
+
+  <text class="cn" x="34" y="32" font-size="17" font-weight="600" fill="#2B2B29">灰箱系统辨识工程闭环：建模 → 激励 → 反演 → 双域验证</text>
+
+  <!-- Step 1 -->
+  <rect x="34" y="54" width="208" height="114" rx="9" fill="#E4EDF7" stroke="#185FA5" stroke-width="1.4"/>
+  <text class="cn" x="48" y="78" font-size="13.5" font-weight="600" fill="#185FA5">1. 灰箱骨架与能观性</text>
+  <text class="cn" x="48" y="102" font-size="12" fill="#2B2B29">• 平衡点线性化 + 增广</text>
+  <text class="cn" x="48" y="124" font-size="12" fill="#2B2B29">• 查能观性 rank(O) = n</text>
+  <text class="cn" x="48" y="146" font-size="12" fill="#4B5563">• 固定共线量防病态</text>
+
+  <line x1="242" y1="111" x2="270" y2="111" stroke="#2B2B29" stroke-width="1.5"/>
+  <polygon points="274,111 266,107 266,115" fill="#2B2B29"/>
+
+  <!-- Step 2 -->
+  <rect x="276" y="54" width="208" height="114" rx="9" fill="#E6F3F3" stroke="#3B8588" stroke-width="1.4"/>
+  <text class="cn" x="290" y="78" font-size="13.5" font-weight="600" fill="#2A6568">2. 闭环激励与采样</text>
+  <text class="cn" x="290" y="102" font-size="12" fill="#2B2B29">• 训练集：对数扫频</text>
+  <text class="cn" x="290" y="124" font-size="12" fill="#2B2B29">• 验证集：3-2-1-1 多步</text>
+  <text class="cn" x="290" y="146" font-size="12" fill="#4B5563">• 注入外环参考 r(t)</text>
+
+  <line x1="484" y1="111" x2="512" y2="111" stroke="#2B2B29" stroke-width="1.5"/>
+  <polygon points="516,111 508,107 508,115" fill="#2B2B29"/>
+
+  <!-- Step 3 -->
+  <rect x="518" y="54" width="208" height="114" rx="9" fill="#F8EFDD" stroke="#A97A28" stroke-width="1.4"/>
+  <text class="cn" x="532" y="78" font-size="13.5" font-weight="600" fill="#A97A28">3. 极大似然反演</text>
+  <text class="cn" x="532" y="102" font-size="12" fill="#2B2B29">• 残差 ν 与协方差 R</text>
+  <text class="cn" x="532" y="124" font-size="12" fill="#2B2B29">• 灵敏度 → Fisher 矩阵 G</text>
+  <text class="cn" x="532" y="146" font-size="12" fill="#5A461C">• Gauss-Newton 迭代</text>
+
+  <line x1="726" y1="111" x2="754" y2="111" stroke="#2B2B29" stroke-width="1.5"/>
+  <polygon points="758,111 750,107 750,115" fill="#2B2B29"/>
+
+  <!-- Step 4 -->
+  <rect x="760" y="54" width="206" height="114" rx="9" fill="#E6F1E9" stroke="#2E7D4F" stroke-width="1.4"/>
+  <text class="cn" x="774" y="78" font-size="13.5" font-weight="600" fill="#2E7D4F">4. 可信度与双域校验</text>
+  <text class="cn" x="774" y="102" font-size="12" fill="#2B2B29">• 参数 RSD &lt; 10%</text>
+  <text class="cn" x="774" y="124" font-size="12" fill="#2B2B29">• 频域 Welch + γ² ≥ 0.8</text>
+  <text class="cn" x="774" y="146" font-size="12" fill="#1E5631">• 时域 R² + 齿隙排查</text>
+
+  <!-- 回退箭线 -->
+  <path d="M 863 168 L 863 210 L 138 210 L 138 174" fill="none" stroke="#B23A32" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <polygon points="138,168 134,176 142,176" fill="#B23A32"/>
+  <rect x="358" y="196" width="284" height="26" rx="5" fill="#FFFFFF" stroke="#B23A32" stroke-width="1"/>
+  <text class="cn" x="500" y="213" text-anchor="middle" font-size="11.5" fill="#B23A32">中高频失真或参数畸变 → 增补物理通道</text>
+</svg>

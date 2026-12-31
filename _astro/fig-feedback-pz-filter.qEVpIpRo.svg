@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" role="img">
+  <title>负反馈极零点迁移规律与低通/混合陷波滤波相位对比</title>
+  <desc>上半部分展示一般负反馈框图及闭环分子分母来源，下半部分对比纯低通滤波与陷波加宽带低通混合滤波在控制频带内的相位滞后差异</desc>
+  <style>
+    .cn { font-family: 'Microsoft YaHei', 'PingFang SC', 'Source Han Sans SC', sans-serif; }
+    .mt { font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
+  </style>
+  <rect x="0" y="0" width="1000" height="560" fill="#FFFFFF"/>
+
+  <text class="cn" x="34" y="34" font-size="18" font-weight="600" fill="#2B2B29">负反馈下的极零点铁律与滤波器相位代价</text>
+
+  <!-- 上半部：反馈框图与极零点命运 -->
+  <rect x="34" y="52" width="932" height="226" rx="10" fill="#FAFAF8" stroke="#E3E1DC" stroke-width="1"/>
+  <text class="cn" x="54" y="78" font-size="14.5" font-weight="600" fill="#2B2B29">A. 非单位负反馈闭环：前向零点不动，反馈极点翻入分子</text>
+
+  <!-- 框图 -->
+  <text class="mt" x="62" y="138" font-size="15" fill="#2B2B29">R(s)</text>
+  <line x1="98" y1="133" x2="146" y2="133" stroke="#2B2B29" stroke-width="1.5"/>
+  <polygon points="150,133 142,129 142,137" fill="#2B2B29"/>
+
+  <!-- 加法器 -->
+  <circle cx="164" cy="133" r="14" fill="#FFFFFF" stroke="#2B2B29" stroke-width="1.5"/>
+  <text class="cn" x="159" y="138" font-size="14" fill="#2B2B29">Σ</text>
+  <text class="cn" x="136" y="124" font-size="12" fill="#2E7D4F">+</text>
+  <text class="cn" x="172" y="160" font-size="14" fill="#B23A32">−</text>
+
+  <!-- 前向通道 G(s) -->
+  <line x1="178" y1="133" x2="236" y2="133" stroke="#2B2B29" stroke-width="1.5"/>
+  <polygon points="240,133 232,129 232,137" fill="#2B2B29"/>
+  <rect x="242" y="103" width="166" height="60" rx="8" fill="#E4EDF7" stroke="#185FA5" stroke-width="1.4"/>
+  <text class="cn" x="266" y="126" font-size="13.5" font-weight="600" fill="#185FA5">前向通道 G(s)</text>
+  <text class="cn" x="264" y="148" font-size="13" fill="#2B2B29">= N_G(s) / D_G(s)</text>
+
+  <!-- 输出 Y(s) -->
+  <line x1="408" y1="133" x2="494" y2="133" stroke="#2B2B29" stroke-width="1.5"/>
+  <polygon points="498,133 490,129 490,137" fill="#2B2B29"/>
+  <text class="mt" x="504" y="138" font-size="15" fill="#2B2B29">Y(s)</text>
+
+  <!-- 反馈通道 H(s) -->
+  <circle cx="456" cy="133" r="3.5" fill="#2B2B29"/>
+  <line x1="456" y1="133" x2="456" y2="216" stroke="#2B2B29" stroke-width="1.5"/>
+  <line x1="456" y1="216" x2="412" y2="216" stroke="#2B2B29" stroke-width="1.5"/>
+  <polygon points="408,216 416,212 416,220" fill="#2B2B29"/>
+  <rect x="242" y="186" width="166" height="60" rx="8" fill="#E6F3F3" stroke="#3B8588" stroke-width="1.4"/>
+  <text class="cn" x="255" y="209" font-size="13.5" font-weight="600" fill="#2A6568">反馈/滤波通道 H(s)</text>
+  <text class="cn" x="264" y="231" font-size="13" fill="#2B2B29">= N_H(s) / D_H(s)</text>
+
+  <line x1="242" y1="216" x2="164" y2="216" stroke="#2B2B29" stroke-width="1.5"/>
+  <line x1="164" y1="216" x2="164" y2="151" stroke="#2B2B29" stroke-width="1.5"/>
+  <polygon points="164,147 160,155 168,155" fill="#2B2B29"/>
+
+  <!-- 右侧结论卡 -->
+  <rect x="556" y="88" width="390" height="170" rx="9" fill="#FFFFFF" stroke="#D5D8DC" stroke-width="1.2"/>
+  <text class="cn" x="574" y="114" font-size="14" font-weight="600" fill="#2B2B29">闭环传递函数 T(s) = [ N_G · D_H ] / [ D_G·D_H + N_G·N_H ]</text>
+  <line x1="574" y1="126" x2="928" y2="126" stroke="#E5E7EB" stroke-width="1"/>
+  <text class="cn" x="574" y="150" font-size="12.5" fill="#185FA5">① 闭环极点（分母）：含增益 K，反馈可移动极点镇定系统</text>
+  <text class="cn" x="574" y="178" font-size="12.5" fill="#B23A32">② 前向零点 N_G(s)：保留在分子，反馈完全无法移动</text>
+  <text class="cn" x="574" y="206" font-size="12.5" fill="#2A6568">③ 反馈极点 D_H(s)：通分后翻入分子 → 变成闭环零点</text>
+  <text class="cn" x="574" y="234" font-size="12" fill="#6B7280">推论：低通滤波器装在反馈支路，会在闭环中引入左半平面零点</text>
+
+  <!-- 下半部：纯低通 vs 混合陷波相位对比 -->
+  <rect x="34" y="296" width="932" height="244" rx="10" fill="#FAFAF8" stroke="#E3E1DC" stroke-width="1"/>
+  <text class="cn" x="54" y="322" font-size="14.5" font-weight="600" fill="#2B2B29">B. 抑制窄带周期振噪（如 f0 处尖峰）：纯低通 vs 陷波 + 较宽低通</text>
+
+  <!-- 左图：幅频示意 -->
+  <rect x="54" y="338" width="420" height="184" rx="8" fill="#FFFFFF" stroke="#E3E1DC" stroke-width="1"/>
+  <text class="cn" x="70" y="358" font-size="12.5" font-weight="600" fill="#2B2B29">幅频响应 |H(jω)| (dB)</text>
+  <!-- 坐标轴 -->
+  <line x1="94" y1="494" x2="452" y2="494" stroke="#9AA3AD" stroke-width="1.1"/>
+  <line x1="94" y1="494" x2="94" y2="372" stroke="#9AA3AD" stroke-width="1.1"/>
+  <!-- 工作频带阴影 -->
+  <rect x="95" y="374" width="110" height="119" fill="#E6F3F3" opacity="0.5"/>
+  <text class="cn" x="112" y="390" font-size="11" fill="#2A6568">控制工作频带</text>
+  <!-- 周期噪声竖线 -->
+  <line x1="340" y1="374" x2="340" y2="494" stroke="#B23A32" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text class="cn" x="346" y="390" font-size="11" fill="#B23A32">窄带周期振噪 f0</text>
+  <!-- 纯低通曲线（早滚降） -->
+  <path d="M 96 404 L 154 406 C 186 408 220 424 275 456 L 340 484 L 444 492" fill="none" stroke="#B23A32" stroke-width="2.2" stroke-dasharray="6,4"/>
+  <!-- 混合滤波曲线（平直 + 精准深坑） -->
+  <path d="M 96 404 L 246 405 C 278 406 306 418 326 436 L 340 488 L 354 440 C 370 434 396 448 444 476" fill="none" stroke="#3B8588" stroke-width="2.4"/>
+  <text class="cn" x="172" y="458" font-size="11" fill="#B23A32">纯低通（fc 压得很低）</text>
+  <text class="cn" x="210" y="424" font-size="11" fill="#2A6568">陷波 + 高 fc 低通</text>
+  <text class="cn" x="394" y="512" font-size="11" fill="#6B7280">频率 (对数)</text>
+
+  <!-- 右图：相频示意 -->
+  <rect x="502" y="338" width="444" height="184" rx="8" fill="#FFFFFF" stroke="#E3E1DC" stroke-width="1"/>
+  <text class="cn" x="518" y="358" font-size="12.5" font-weight="600" fill="#2B2B29">相频响应 ∠H(jω) —— 决定闭环相位裕度</text>
+  <line x1="542" y1="382" x2="922" y2="382" stroke="#9AA3AD" stroke-width="1.1"/>
+  <line x1="542" y1="500" x2="542" y2="372" stroke="#9AA3AD" stroke-width="1.1"/>
+  <text class="cn" x="514" y="386" font-size="10.5" fill="#6B7280">0°</text>
+  <text class="cn" x="506" y="444" font-size="10.5" fill="#6B7280">−90°</text>
+  <text class="cn" x="502" y="498" font-size="10.5" fill="#6B7280">−180°</text>
+
+  <!-- 工作频带阴影 -->
+  <rect x="543" y="382" width="118" height="118" fill="#E6F3F3" opacity="0.5"/>
+  <text class="cn" x="558" y="398" font-size="11" fill="#2A6568">控制工作频带</text>
+
+  <!-- 纯低通相位（快速深跌） -->
+  <path d="M 544 384 C 584 398 622 436 664 468 C 712 492 786 496 914 498" fill="none" stroke="#B23A32" stroke-width="2.2" stroke-dasharray="6,4"/>
+  <!-- 混合滤波相位（工作区平缓滞后小） -->
+  <path d="M 544 384 C 594 387 634 394 672 406 C 724 422 764 446 792 468 C 804 422 830 432 914 466" fill="none" stroke="#3B8588" stroke-width="2.4"/>
+
+  <!-- 双向箭头标注省出的相位裕度 -->
+  <line x1="646" y1="401" x2="646" y2="454" stroke="#A97A28" stroke-width="2"/>
+  <polygon points="646,397 642,405 650,405" fill="#A97A28"/>
+  <polygon points="646,458 642,450 650,450" fill="#A97A28"/>
+  <rect x="660" y="410" width="144" height="38" rx="6" fill="#F8EFDD" stroke="#A97A28" stroke-width="1.1"/>
+  <text class="cn" x="670" y="427" font-size="11.5" font-weight="600" fill="#A97A28">省下大量相位裕度</text>
+  <text class="cn" x="670" y="442" font-size="10.5" fill="#5A461C">工作频段滞后显著减小</text>
+</svg>
